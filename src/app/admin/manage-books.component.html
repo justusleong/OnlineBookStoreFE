@@ -1,0 +1,109 @@
+<div class="admin-page">
+  <h3>Manage Books</h3>
+ <button type="button" class="btn-back" (click)="goBack()">← Back</button>
+  @if (!canEdit()) {
+    <div class="error">Unauthorized: admin access required.</div>
+  }
+
+  <div class="panel">
+    <h4>{{ mode === 'create' ? 'Add Book' : 'Edit Book' }}</h4>
+
+    @if (error()) {
+      <div class="error">{{ error() }}</div>
+    }
+    @if (success()) {
+      <div class="success">{{ success() }}</div>
+    }
+
+    <form (ngSubmit)="upsert()" class="form">
+      <div class="grid">
+        <div class="field">
+          <label>Title</label>
+          <input [(ngModel)]="form.title" name="title" required />
+        </div>
+
+        <div class="field">
+          <label>Author</label>
+          <input [(ngModel)]="form.author" name="author" required />
+        </div>
+
+        <div class="field">
+          <label>Price</label>
+          <input [(ngModel)]="form.price" name="price" type="number" min="0" step="0.01" required />
+        </div>
+
+        <div class="field">
+          <label>Stock</label>
+          <input [(ngModel)]="form.stock" name="stock" type="number" min="0" step="1" required />
+        </div>
+
+        <div class="field">
+          <label>Category</label>
+          <select [(ngModel)]="form.categoryId" name="categoryId" required>
+            <option [ngValue]="0">Select...</option>
+            @for (cat of categories; track cat.id) {
+              <option [ngValue]="cat.id">{{ cat.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Image (optional)</label>
+          <input type="file" accept="image/*" (change)="onImageSelected($event)" />
+          @if (imagePreviewUrl) {
+            <img [src]="imagePreviewUrl" alt="Preview" style="margin-top:0.5rem;max-width:160px;max-height:220px;object-fit:contain;border-radius:10px;" />
+          }
+        </div>
+
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" type="submit" [disabled]="!canEdit()">{{ mode === 'create' ? 'Add' : 'Save' }}</button>
+        <button class="btn-secondary" type="button" (click)="resetForm()">Clear</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="panel">
+    <h4>Books</h4>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Category</th>
+            <th>Image</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (b of books(); track b.id) {
+            <tr>
+              <td>{{ b.title }}</td>
+              <td>{{ b.author }}</td>
+              <td>${{ b.price.toFixed(2) }}</td>
+              <td>{{ b.stock }}</td>
+              <td>
+                {{ categories.find(c => c.id === b.categoryId)?.name || b.categoryId }}
+              </td>
+              <td>
+                @if (b.imageUrl?.trim()) {
+                  <img [src]="b.imageUrl" [alt]="b.title" style="width:48px;height:60px;object-fit:cover;border-radius:8px;" />
+                }
+              </td>
+              <td class="row-actions">
+                <button class="btn-secondary" type="button" (click)="startEdit(b)" [disabled]="!canEdit()">Edit</button>
+                <button class="btn-danger" type="button" (click)="delete(b)" [disabled]="!canEdit()">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+

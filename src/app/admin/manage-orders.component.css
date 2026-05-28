@@ -1,0 +1,11 @@
+:host{display:block}
+.admin-page{padding:1rem;max-width:1200px;margin:0 auto}
+.panel{background:rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:16px;padding:1rem 1.25rem;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.error{background:rgba(239,68,68,.15);color:#b91c1c;padding:.6rem .8rem;border-radius:12px;margin:.5rem 0}
+.table{width:100%;border-collapse:collapse}
+.table th{background:rgba(255,255,255,.4);text-align:left;padding:.75rem .6rem;font-weight:800}
+.table td{padding:.75rem .6rem;border-top:1px solid rgba(0,0,0,.08);vertical-align:top}
+select{width:100%;padding:.55rem .65rem;border-radius:12px;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.55)}
+.items{display:flex;flex-direction:column;gap:.25rem}
+.item{opacity:.95}
+

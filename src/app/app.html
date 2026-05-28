@@ -1,0 +1,24 @@
+
+<header class="header">
+  <div class="container">
+    <div class="logo">
+      <h1>📚 BookStore</h1>
+    </div>
+    <nav class="nav">
+      <a routerLink="/books" *ngIf="!authService.isAdmin()">Home</a>
+      <a routerLink="/books" *ngIf="!authService.isAdmin()">Categories</a>
+      <a routerLink="/cart" *ngIf="!authService.isAdmin()">Cart</a>
+      <a routerLink="/orders" *ngIf="!authService.isAdmin()">Orders</a>
+      <a *ngIf="!authService.isLoggedIn()" routerLink="/login">Login</a>
+      <a *ngIf="authService.isLoggedIn()" (click)="authService.logout(); $event.preventDefault(); $event.stopPropagation()">Logout</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main">
+  <div class="main-content">
+    <router-outlet />
+  </div>
+</main>
+
+

@@ -1,0 +1,33 @@
+<div class="cart-container">
+  @if (items().length === 0) {
+    <div class="empty-cart">
+      <h3>Your cart is empty</h3>
+      <a routerLink="/books" class="btn-primary">Browse Books</a>
+    </div>
+  } @else {
+    <div class="cart-items">
+      @for (item of items(); track item.book.id) {
+        <div class="cart-item">
+          <img [src]="item.book.imageUrl" [alt]="item.book.title" class="item-image">
+          <div class="item-details">
+            <h4>{{ item.book.title }}</h4>
+            <p class="item-author">{{ item.book.author }}</p>
+            <p class="item-price">${{ item.book.price.toFixed(2) }}</p>
+          </div>
+          <div class="quantity-control">
+            <button (click)="updateQuantity(item, item.quantity - 1)">-</button>
+            <input type="number" [value]="item.quantity" min="1" (change)="updateQuantity(item, +$event.target.value)">
+            <button (click)="updateQuantity(item, item.quantity + 1)">+</button>
+          </div>
+          <p class="total">{{ (item.book.price * item.quantity).toFixed(2) }}</p>
+          <button class="remove-btn" (click)="removeItem(item)">Remove</button>
+        </div>
+      }
+    </div>
+    <div class="cart-total">
+      <h3>Total: ${{ totalPrice().toFixed(2) }}</h3>
+      <a routerLink="/checkout" class="btn-primary checkout-btn">Proceed to Checkout</a>
+    </div>
+  }
+</div>
+

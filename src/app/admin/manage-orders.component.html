@@ -1,0 +1,47 @@
+<div class="admin-page">
+  <h3>Manage Orders</h3>
+  <button type="button" class="btn-back" (click)="goBack()">← Back</button>
+<br>
+<br>
+  @if (!canEdit()) {
+    <div class="error">Unauthorized: admin access required.</div>
+  }
+
+  <div class="panel">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Order #</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Total</th>
+          <th>Items</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (o of orders(); track o.id) {
+          <tr>
+            <td>{{ o.orderId }}</td>
+            <td>{{ o.date | date:'short' }}</td>
+            <td>
+              <select [disabled]="!canEdit()" [ngModel]="o.status" (ngModelChange)="updateStatus(o, $event)">
+                @for (s of statusOptions; track s) {
+                  <option [ngValue]="s">{{ s }}</option>
+                }
+              </select>
+            </td>
+            <td>${{ o.total.toFixed(2) }}</td>
+            <td>
+              <div class="items">
+                @for (it of o.items; track it.book.id) {
+                  <div class="item">{{ it.book.title }} x{{ it.quantity }}</div>
+                }
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+

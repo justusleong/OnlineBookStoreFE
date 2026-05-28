@@ -1,0 +1,27 @@
+<div class="admin-page">
+  <h3>Manage Users</h3>
+  <button type="button" class="btn-back" (click)="goBack()">← Back</button>
+<br>
+<br>
+  @if (!canEdit()) {
+    <div class="error">Unauthorized: admin access required.</div>
+  }
+
+  <div class="panel">
+    <h4>Demo mode</h4>
+    <p>
+    </p>
+
+    <div class="card">
+      <div class="row"><strong>User:</strong>&nbsp;{{ currentUser()?.name || '-' }}</div>
+      <div class="row"><strong>Email:</strong>&nbsp;{{ currentUser()?.email || '-' }}</div>
+      <div class="row"><strong>Role:</strong>&nbsp;{{ currentUser()?.role || '-' }}</div>
+
+      <div class="actions">
+        <button class="btn-secondary" type="button" (click)="setMyRole('user')" [disabled]="!canEdit()">Set as User</button>
+        <button class="btn-primary" type="button" (click)="setMyRole('admin')" [disabled]="!canEdit()">Set as Admin</button>
+      </div>
+    </div>
+  </div>
+</div>
+

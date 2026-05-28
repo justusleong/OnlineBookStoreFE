@@ -1,0 +1,30 @@
+<div class="details-container" *ngIf="book(); else notFound">
+  <div class="book-image">
+    <img [src]="book()!.imageUrl" [alt]="book()!.title">
+  </div>
+  <div class="book-content">
+    <h1>{{ book()!.title }}</h1>
+    <p class="author">by {{ book()!.author }}</p>
+    <div class="price">${{ book()!.price.toFixed(2) }}</div>
+    <p class="stock">Stock: {{ book()!.stock }}</p>
+    <div class="description">
+      <h3>Description</h3>
+      <p>{{ book()!.description || 'No description available.' }}</p>
+    </div>
+    <button 
+      class="btn-add" 
+      [disabled]="book()!.stock === 0"
+      (click)="addToCart(book()!)">
+      {{ book()!.stock === 0 ? 'Out of Stock' : 'Add to Cart' }}
+    </button>
+    <button routerLink="/books" class="btn-secondary">Back to Books</button>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <div class="not-found">
+    <h2>Book not found</h2>
+    <a routerLink="/books">Go to Books</a>
+  </div>
+</ng-template>
+

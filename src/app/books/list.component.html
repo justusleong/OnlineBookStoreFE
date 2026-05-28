@@ -1,0 +1,49 @@
+<div class="books-container">
+  <div class="filters">
+    <div class="search-bar">
+      <input 
+        [ngModel]="searchQuery()" 
+        (ngModelChange)="searchQuery.set($event); onSearch()"
+        placeholder="Search books..." 
+        type="text">
+
+    </div>
+    <div class="category-filter">
+      <select [ngModel]="selectedCategory()" (ngModelChange)="selectedCategory.set($event); onCategoryChange()">
+
+        <option value="0">All Categories</option>
+        @for (cat of categories; track cat.id) {
+          <option [value]="cat.id">{{ cat.name }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  @if (books().length === 0) {
+    <div class="no-results">
+      <h3>No books found</h3>
+      <p>Try adjusting your search or category filter.</p>
+    </div>
+  }
+
+  <div class="books-grid">
+    @for (book of books(); track book.id) {
+<div class="book-card">
+        <a routerLink="/book/{{ book.id }}">
+          <img [src]="book.imageUrl" [alt]="book.title">
+          <div class="book-info">
+            <h3>{{ book.title }}</h3>
+            <p class="author">{{ book.author }}</p>
+            <p class="price">${{ book.price }}</p>
+            <button 
+              class="btn-add" 
+              [disabled]="book.stock === 0">
+              {{ book.stock === 0 ? 'Out of Stock' : 'View Details' }}
+            </button>
+          </div>
+        </a>
+      </div>
+    }
+  </div>
+</div>
+
